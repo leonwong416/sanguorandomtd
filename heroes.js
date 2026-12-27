@@ -79,8 +79,9 @@ const bgm=new Audio(),voice=new Audio(),film=$('filmV');let on=true,live=false;t
 bgm.preload='none';bgm.src='snd/bgm.mp3';bgm.loop=true;bgm.volume=.35;
 const label=()=>{const x=on&&live;$('snd').textContent=x?'关掉声音':'打开声音';$('snd').setAttribute('aria-pressed',x)};
 const tune=()=>{on&&!document.hidden&&film.paused?bgm.play().then(()=>{live=true;label()}).catch(()=>{}):bgm.pause()};
-const first=e=>{if(live||!on)return ['click','keydown'].forEach(t=>removeEventListener(t,first,true));if(!e.target.closest?.('#snd'))tune()};
-['click','keydown'].forEach(t=>addEventListener(t,first,true));
+const ACT=['pointerdown','pointerup','touchend','click','keydown'];
+const first=e=>{if(live||!on)return ACT.forEach(t=>removeEventListener(t,first,true));if(!e.target.closest?.('#snd'))tune()};
+ACT.forEach(t=>addEventListener(t,first,true));
 function say(){film.pause();voice.src=`snd/${$('grid').querySelector('[aria-pressed=true]').dataset.id}.mp3`;voice.play().catch(()=>{})}
 voice.addEventListener('play',()=>bgm.volume=.12);for(const e of['ended','pause','error'])voice.addEventListener(e,()=>bgm.volume=.35);
 $('say').addEventListener('click',say);
