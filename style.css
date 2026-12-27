@@ -1,5 +1,5 @@
-@font-face{font-family:Brush;src:url(brush.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Hei;src:url(hei.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Brush;src:url(brush.woff2?v=2612270547) format("woff2");font-display:swap}
+@font-face{font-family:Hei;src:url(hei.woff2?v=2612270547) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--night:#170b07;--red:#b52a1c;--hot:#d8341f;--sun:#f0a04b;--cream:#fdebd0;--ink:#2b120b;--gold:#ffd48a}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--night);color:#fff3df;font:18px/1.65 Hei,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
