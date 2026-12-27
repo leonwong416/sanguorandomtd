@@ -74,14 +74,18 @@ if(still)vs.forEach(v=>{if(!v.classList.contains('heroV'))v.controls=true});
 else{const go=v=>{!off&&vis.has(v)?v.play().catch(()=>{}):v.pause()};
 const seen=new IntersectionObserver(es=>es.forEach(e=>{vis[e.isIntersecting?'add':'delete'](e.target);go(e.target);$('still').hidden=!vis.size}),{threshold:.2});vs.forEach(v=>seen.observe(v));
 $('still').addEventListener('click',()=>{off=!off;$('still').textContent=off?'播放动画':'暂停动画';vs.forEach(go)})}
-// 声音：浏览器不准自动出声，点了才放。背景音乐和影片不会同时响
-const bgm=new Audio(),voice=new Audio(),film=$('filmV');let on=false;
+// 声音：默认打开。浏览器不准自动出声时，第一次点网页就开始；关掉会记住。背景音乐和影片不会同时响
+const bgm=new Audio(),voice=new Audio(),film=$('filmV');let on=true,live=false;try{on=localStorage.getItem('snd')!=='off'}catch{}
 bgm.preload='none';bgm.src='snd/bgm.mp3';bgm.loop=true;bgm.volume=.35;
-const tune=()=>{on&&!document.hidden&&film.paused?bgm.play().catch(()=>{}):bgm.pause()};
+const label=()=>{const x=on&&live;$('snd').textContent=x?'关掉声音':'打开声音';$('snd').setAttribute('aria-pressed',x)};
+const tune=()=>{on&&!document.hidden&&film.paused?bgm.play().then(()=>{live=true;label()}).catch(()=>{}):bgm.pause()};
+const first=e=>{if(live||!on)return ['click','keydown'].forEach(t=>removeEventListener(t,first,true));if(!e.target.closest?.('#snd'))tune()};
+['click','keydown'].forEach(t=>addEventListener(t,first,true));
 function say(){film.pause();voice.src=`snd/${$('grid').querySelector('[aria-pressed=true]').dataset.id}.mp3`;voice.play().catch(()=>{})}
 voice.addEventListener('play',()=>bgm.volume=.12);for(const e of['ended','pause','error'])voice.addEventListener(e,()=>bgm.volume=.35);
 $('say').addEventListener('click',say);
-$('snd').addEventListener('click',()=>{on=!on;$('snd').textContent=on?'关掉声音':'打开声音';$('snd').setAttribute('aria-pressed',on);if(!on)voice.pause();tune()});
+$('snd').addEventListener('click',()=>{on=!(on&&live);if(on)live=true;try{localStorage.setItem('snd',on?'on':'off')}catch{}label();if(!on)voice.pause();tune()});
 film.addEventListener('play',()=>{voice.pause();tune()});for(const e of['pause','ended'])film.addEventListener(e,tune);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)voice.pause();tune()});
+label();tune();
 }
