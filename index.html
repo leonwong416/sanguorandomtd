@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>三国随机塔防</title>
+<link rel="canonical" href="https://leonwong416.github.io/sanguorandomtd/"><meta property="og:url" content="https://leonwong416.github.io/sanguorandomtd/"><meta property="og:image" content="https://leonwong416.github.io/sanguorandomtd/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="三国随机塔防的游戏官方网页。介绍怎么玩、52 名三国武将和他们的技能、对战与合作等玩法，可以看实录影片，也可以报名内测。首屏是五名武将的大画面，配真实游戏录像。塔防、手机游戏官网、game website。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="召唤三国武将，合成升星，守住城门。手机塔防游戏，正在找人内测，预计 2 月 1 日正式上线。">
+<meta property="og:title" content="三国随机塔防"><meta property="og:description" content="召唤三国武将，合成升星，守住城门。正在找人内测。"><meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<header id="top">
+<nav aria-label="主导航"><a class="home" href="#top"><img src="img/icon88.webp" alt="" width="44" height="44"><b>三国随机塔防</b></a><a href="#play">玩法</a><a href="#heroes">武将</a><a href="#film">影片</a><a class="go" href="#test">报名内测</a></nav>
+<div class="slices" id="slices">
+<a href="#heroes" data-h="LvBu" style="--i:url(img/h-lvbu.webp)"><span><b>吕布</b>无双</span></a>
+<a href="#heroes" data-h="DiaoChan" style="--i:url(img/h-diaochan.webp)"><span><b>貂蝉</b>倾城</span></a>
+<a href="#heroes" data-h="GuanYu" style="--i:url(img/h-guanyu.webp)"><span><b>关羽</b>斩将</span></a>
+<a href="#heroes" data-h="CaiWenji" style="--i:url(img/h-caiwenji.webp)"><span><b>蔡文姬</b>胡笳</span></a>
+<a href="#heroes" data-h="ZhaoYun" style="--i:url(img/h-zhaoyun.webp)"><span><b>赵云</b>七进七出</span></a>
+</div>
+<video class="heroV" data-auto muted loop playsinline preload="none" poster="vid/hero.jpg" src="vid/hero.mp4" aria-hidden="true" tabindex="-1"></video>
+<div class="title"><h1><img src="img/logo.webp" alt="三国随机塔防" width="960" height="277"></h1>
+<p>召唤武将，合成升星，守住城门</p>
+<a class="btn" href="#test">报名内测</a>
+<p class="when">手机游戏，预计 2 月 1 日正式上线</p></div>
+<button type="button" id="snd" class="still snd" aria-pressed="false">打开声音</button>
+<button type="button" id="still" class="still">暂停动画</button></header>
+<main>
+<section id="play" class="play"><h2>三步就会玩</h2>
+<ol>
+<li><div class="phone"><video data-auto muted loop playsinline preload="none" data-poster="vid/how1.jpg" src="vid/how1.mp4" aria-label="实录：点一下，武将随机出现在场上"></video></div><h3>点一下，召唤</h3><p>来的是谁，全看运气。</p></li>
+<li><div class="phone"><video data-auto muted loop playsinline preload="none" data-poster="vid/how2.jpg" src="vid/how2.mp4" aria-label="实录：把两个一样的武将拖在一起，升一星"></video></div><h3>两个一样的，合成</h3><p>拖在一起就升星，出手更快更狠。</p></li>
+<li><div class="phone"><video data-auto muted loop playsinline preload="none" data-poster="vid/how3.jpg" src="vid/how3.mp4" aria-label="实录：用粮草强化武将，挡住敌人"></video></div><h3>花粮草，强化</h3><p>敌人一波比一波强，别让他们进城。</p></li>
+</ol></section>
+
+<section id="heroes" class="heroes"><div class="ray" aria-hidden="true"></div>
+<div class="who" aria-live="polite"><img id="hImg" src="gen/LvBu.webp" alt="吕布" loading="lazy" width="400" height="400"><div><p class="nm" id="hName">吕布</p><p class="sk"><span id="hTier">神</span><b id="hSkill">无双</b></p><p id="hText"></p><button type="button" id="say" class="say">听台词</button></div></div>
+<div class="pick"><h2>52 名武将，各有绝招</h2>
+<div class="chips" id="chips" role="group" aria-label="按品级看"></div>
+<div class="grid" id="grid"></div>
+<p class="small">另外还有枪兵、刀兵、弓兵、弩兵、骑兵。</p></div></section>
+
+<section class="fire"><video data-auto muted loop playsinline preload="none" data-poster="vid/fire.jpg" src="vid/fire.mp4" aria-label="实录：放出火计，火龙烧过战场"></video>
+<div><h2>守不住了？用计</h2><p>开打前选三条计谋带上。火计放一条火龙，落石从天上砸下来。</p>
+<ul id="ji"></ul></div></section>
+
+<section class="modes"><h2>一个人、两个人都能玩</h2><div class="m">
+<article><img loading="lazy" src="img/m-pvp.webp" alt="对战画面：上下两座城，各守各的" width="560" height="996"><div><h3>对战</h3><p>两座城，看谁守得久。可以打排位。</p></div></article>
+<article><img loading="lazy" src="img/m-coop.webp" alt="合作画面：雪地里两边一起打首领文丑" width="560" height="996"><div><h3>合作</h3><p>和朋友开房间，一起打首领。</p></div></article>
+<article><img loading="lazy" src="img/m-guan.webp" alt="过五关斩六将画面：黄巾首领张角带兵出场" width="560" height="1212"><div><h3>过五关斩六将</h3><p>从黄巾之乱开始，一关一关打。</p></div></article>
+<article class="mini"><img loading="lazy" src="img/m-mini1.webp" alt="小游戏辕门射钱：吕布射铜钱" width="400" height="860"><div><h3>乐园</h3><p>七个小游戏，每天换一个。</p></div></article>
+</div></section>
+
+<section class="film"><div class="fv" id="film"><video id="filmV" controls playsinline preload="none" data-poster="vid/film.jpg" src="vid/film.mp4" aria-label="游戏介绍影片，37 秒"></video></div>
+<div id="test"><h2>来帮我试玩</h2><p class="lead">游戏还在内测，免费，满 18 岁就可以报名。</p>
+<div class="two"><div><h3>安卓手机</h3><ol><li>填报名表，留下 Gmail</li><li>存好表里的下载链接</li><li>我每天加人，加好你就能点链接下载</li></ol></div>
+<div><h3>iPhone</h3><ol><li>填报名表，留下邮箱</li><li>iPhone 内测开了，我就通知你</li></ol></div></div>
+<a class="btn" href="https://forms.gle/oNMvVnNfjMjrxvqY6" target="_blank" rel="noopener">填报名表</a></div></section>
+
+<section class="faq"><h2>你可能想问</h2><div>
+<div><h3>要钱吗？</h3><p>下载和玩都免费。正式版会有付费商品，也有随机招募，每种品级的机会在游戏里写明。</p></div>
+<div><h3>有广告吗？</h3><p>没有。</p></div>
+<div><h3>要联网吗？</h3><p>要。对战、合作和存档都需要网络。</p></div>
+<div><h3>什么时候正式上线？</h3><p>预计 2 月 1 日。有变动，我会在 Discord 和 Facebook 说。</p></div>
+</div></section>
+</main>
+<footer><img src="img/logo.webp" alt="三国随机塔防" width="960" height="277" loading="lazy"><p>每天有新影片，来看看</p>
+<ul><li><a href="https://discord.gg/abad65hj4">Discord</a></li><li><a href="https://www.instagram.com/sanguotd/">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61597709114894">Facebook</a></li><li><a href="https://www.tiktok.com/@carzyssse1">TikTok</a></li><li><a href="https://www.threads.com/@sanguotd">Threads</a></li></ul>
+<p class="small">适合 18 岁以上玩家。画面来自内测版，部分素材由 AI 生成。<br>LeonW Games · <a href="https://leonwong416.github.io/sanguotd-privacy/">隐私政策</a></p></footer>
+<script src="heroes.js"></script></body></html>
