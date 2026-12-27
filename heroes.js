@@ -65,7 +65,13 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  let first;for(const g of $('grid').children){g.hidden=b.dataset.t!=='全部'&&g.dataset.t!==b.dataset.t;if(!g.hidden&&!first)first=g}$('grid').scrollLeft=0;show(first.dataset.id)});
 $('slices').addEventListener('click',e=>{const a=e.target.closest('a');if(a){$('chips').children[0].click();show(a.dataset.h);if(on)say()}});
 show('LvBu');
-$('ji').innerHTML='火计 落石 空城计 水淹七军 借东风 连环计 草船借箭 激将法 苦肉计 妙手回春 伏兵 疑兵 反间计 声东击西 天命所归'.split(' ').map(x=>`<li>${x}</li>`).join('');
+// 计谋：编号, 名字, 颜色, 解释, 冷却秒数, 只在对战。影片里第 i 张从 2.4 + 6.8i 秒开始
+const JI=[["Fire","火计","#e2521f","全场敌人着火 4 秒，每秒掉 15% 的血。首领每秒掉 3%。",90],["Flood","水淹七军","#2f7fe0","大水把全场敌人冲回一段路，再减速 50%，持续 4 秒。",60],["Rocks","落石","#a9793f","全场敌人掉 10% 的血，还会晕 1 秒。",60],["EmptyCity","空城计","#2f7fe0","全场敌人呆住 4 秒。首领只呆 2 秒。",75],["Chain","连环计","#8d55dd","10 秒内，打中一个敌人，全场其他敌人也受 10% 伤害。",90],["Provoke","激将法","#d8341f","全体武将伤害加 30%，攻速加 30%，持续 10 秒。",75],["Arrows","草船借箭","#3f9d4e","马上拿到粮草：100 加每波 20。再万箭齐发，全场敌人掉 10% 的血，首领掉 3%。",75],["Bitter","苦肉计","#d8341f","随机一名 2 星以上的武将掉 1 星，换全体暴击率加 10%，持续 15 秒。",120],["Heal","妙手回春","#3f9d4e","城防恢复 1 点。",150],["Ambush","伏兵","#a9793f","免费召唤 2 名卡组里的武将，站到空位上。",75],["Fate","天命所归","#d8341f","随机 2 名武将各升 1 星。同一局再用，每次升 1 名。",120],["Sow","反间计","#8d55dd","10 秒内，全场敌人受到的伤害加 40%，首领的护甲也没用了。",80],["Feint","声东击西","#a9793f","把你这边血最多的 5 个小兵，送到对手的路上从头跑。首领送不走。",120,1],["Decoy","疑兵","#8d55dd","对手的路上冒出 5 个假兵。8 秒内，他的武将先打假兵。",100,1],["Wind","借东风","#e2521f","东风吹向对手 12 秒。他的武将攻速减 50%，弓将减 80%。",60,1]];
+$('jl').innerHTML=JI.map(([id,n,c,d,cd,pvp])=>`<li><button type="button" style="--c:${c}"><b>${n}</b><small>${pvp?'只在对战 · ':''}冷却 ${cd} 秒</small><span>${d}</span></button></li>`).join('');
+const jv=$('jiV'),JA=2.4,JL=6.8,jb=[...$('jl').querySelectorAll('button')];
+$('jl').addEventListener('click',e=>{const k=jb.indexOf(e.target.closest('button'));if(k<0)return;const t=JA+JL*k+.05,go=()=>{jv.currentTime=t};jv.readyState?go():jv.addEventListener('loadedmetadata',go,{once:true});jv.play().catch(()=>{});
+ const r=jv.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)jv.scrollIntoView({block:innerWidth>900?'nearest':'center'})});
+jv.addEventListener('timeupdate',()=>{const k=Math.floor((jv.currentTime-JA)/JL);jb.forEach((b,i)=>b.setAttribute('aria-current',i===k&&jv.currentTime>0))});
 // 图片和录像：快滚到才下载，看得到才播放；可以一次全部暂停
 const near=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.dataset.poster?t.poster=t.dataset.poster:t.classList.add('near');near.unobserve(t)}),{rootMargin:'600px'});
 document.querySelectorAll('[data-poster],#heroes').forEach(x=>near.observe(x));
@@ -78,15 +84,16 @@ $('still').addEventListener('click',()=>{off=!off;$('still').textContent=off?'�
 const bgm=new Audio(),voice=new Audio(),film=$('filmV');let on=true,live=false;try{on=localStorage.getItem('snd')!=='off'}catch{}
 bgm.preload='none';bgm.src='snd/bgm.mp3';bgm.loop=true;bgm.volume=.35;
 const label=()=>{const x=on&&live;$('snd').textContent=x?'关掉声音':'打开声音';$('snd').setAttribute('aria-pressed',x)};
-const tune=()=>{on&&!document.hidden&&film.paused?bgm.play().then(()=>{live=true;label()}).catch(()=>{}):bgm.pause()};
+const tune=()=>{on&&!document.hidden&&film.paused&&jv.paused?bgm.play().then(()=>{live=true;label()}).catch(()=>{}):bgm.pause()};
 const ACT=['pointerdown','pointerup','touchend','click','keydown'];
 const first=e=>{if(live||!on)return ACT.forEach(t=>removeEventListener(t,first,true));if(!e.target.closest?.('#snd'))tune()};
 ACT.forEach(t=>addEventListener(t,first,true));
-function say(){film.pause();voice.src=`snd/${$('grid').querySelector('[aria-pressed=true]').dataset.id}.mp3`;voice.play().catch(()=>{})}
+function say(){film.pause();jv.pause();voice.src=`snd/${$('grid').querySelector('[aria-pressed=true]').dataset.id}.mp3`;voice.play().catch(()=>{})}
 voice.addEventListener('play',()=>bgm.volume=.12);for(const e of['ended','pause','error'])voice.addEventListener(e,()=>bgm.volume=.35);
 $('say').addEventListener('click',say);
 $('snd').addEventListener('click',()=>{on=!(on&&live);if(on)live=true;try{localStorage.setItem('snd',on?'on':'off')}catch{}label();if(!on)voice.pause();tune()});
-film.addEventListener('play',()=>{voice.pause();tune()});for(const e of['pause','ended'])film.addEventListener(e,tune);
+const both=()=>{document.body.classList.toggle('vp',!film.paused||!jv.paused);tune()};
+for(const [v,o] of [[film,jv],[jv,film]]){v.addEventListener('play',()=>{o.pause();voice.pause();both()});for(const e of['pause','ended'])v.addEventListener(e,both)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)voice.pause();tune()});
 label();tune();
 }
